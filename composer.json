@@ -1,0 +1,60 @@
+{
+    "name": "calq/laravel-whatsapp",
+    "version": "0.0.1",
+    "description": "Laravel package for WhatsApp Business API integration",
+    "type": "library",
+    "keywords": [
+        "laravel",
+        "whatsapp",
+        "whatsapp-business-api",
+        "calq"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Rifki",
+            "email": "rifki@rifki.dev"
+        }
+    ],
+    "require": {
+        "php": "^8.1|^8.2|^8.3",
+        "illuminate/support": "^10.0|^11.0",
+        "illuminate/http": "^10.0|^11.0",
+        "illuminate/filesystem": "^10.0|^11.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0",
+        "phpunit/phpunit": "^10.0|^11.0",
+        "laravel/pint": "^1.26",
+        "larastan/larastan": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Calq\\WhatsApp\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Calq\\WhatsApp\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "format": "vendor/bin/pint",
+        "format:test": "vendor/bin/pint --test",
+        "stan": "vendor/bin/phpstan analyse --memory-limit=2G",
+        "stan:baseline": "vendor/bin/phpstan analyse --memory-limit=2G --generate-baseline --allow-empty-baseline"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Calq\\WhatsApp\\WhatsAppServiceProvider"
+            ],
+            "aliases": {
+                "WhatsApp": "Calq\\WhatsApp\\Facades\\WhatsApp"
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
